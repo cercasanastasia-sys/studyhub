@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyHub — Лента работ</title>
+<meta name="description" content="StudyHub — платформа для студентов всех курсов и специальностей: делитесь лабораторными, проектами и конспектами, обсуждайте работы друг друга.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <a class="logo" href="index.html" aria-label="StudyHub — на главную">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <path d="M3 8L12 4L21 8L12 12L3 8Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M7 10.5V16C7 16 9 18 12 18C15 18 17 16 17 16V10.5" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 8V14" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>StudyHub</span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html" class="active">Лента</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+  </div>
+  <div class="header-right">
+    <a class="btn btn-primary" href="upload.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Загрузить работу</span>
+    </a>
+    <a class="avatar avatar-link" href="profile.html" aria-label="Мой профиль">А</a>
+    <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="page container">
+
+  <div class="page-head">
+    <div>
+      <h1>Лента работ</h1>
+      <p class="page-subtitle" id="resultsCount">128 работ от студентов всех курсов и специальностей</p>
+    </div>
+  </div>
+
+  <form class="toolbar" role="search" onsubmit="return false">
+    <div class="search-field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M21 21L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="search" id="searchInput" placeholder="Поиск по названию, автору, предмету" aria-label="Поиск работ">
+    </div>
+    <label class="visually-hidden" for="courseFilter">Курс</label>
+    <select class="filter-select" id="courseFilter"><option value="">Все курсы</option></select>
+    <label class="visually-hidden" for="specialtyFilter">Специальность</label>
+    <select class="filter-select" id="specialtyFilter"><option value="">Все специальности</option></select>
+    <label class="visually-hidden" for="subjectFilter">Предмет</label>
+    <select class="filter-select" id="subjectFilter"><option value="">Все предметы</option></select>
+    <label class="visually-hidden" for="sortFilter">Сортировка</label>
+    <select class="filter-select sort" id="sortFilter">
+      <option value="newest">Сначала новые</option>
+      <option value="oldest">Сначала старые</option>
+      <option value="comments">По числу комментариев</option>
+    </select>
+  </form>
+
+  <div class="works-grid" id="worksGrid">
+    <!-- карточки работ рендерятся в js/script.js -->
+  </div>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>

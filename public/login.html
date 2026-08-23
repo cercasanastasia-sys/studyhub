@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вход — StudyHub</title>
+<meta name="description" content="Войдите или зарегистрируйтесь на StudyHub, чтобы делиться работами и обсуждать их с другими студентами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" style="border-bottom:none;">
+  <a class="logo" href="index.html" aria-label="StudyHub — на главную">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M3 8L12 4L21 8L12 12L3 8Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M7 10.5V16C7 16 9 18 12 18C15 18 17 16 17 16V10.5" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M21 8V14" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <span>StudyHub</span>
+  </a>
+</header>
+
+<main class="auth-page">
+  <div class="auth-card">
+
+    <div class="auth-brand">
+      <p>Работы, конспекты и проекты студентов — в одном месте</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab is-active" data-tab="login" role="tab" aria-selected="true">Вход</button>
+      <button type="button" class="tab" data-tab="register" role="tab" aria-selected="false">Регистрация</button>
+    </div>
+
+    <form class="auth-form" id="loginForm">
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="имя@университет.ру" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Пароль</label>
+        <input type="password" id="loginPassword" placeholder="••••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Войти</button>
+      <div class="auth-footer">Нет аккаунта? <button type="button" data-switch-tab="register">Зарегистрироваться</button></div>
+    </form>
+
+    <form class="auth-form" id="registerForm" hidden>
+      <div class="field">
+        <label for="registerName">Имя</label>
+        <input type="text" id="registerName" placeholder="Как вас зовут" required>
+      </div>
+      <div class="field">
+        <label for="registerEmail">Email</label>
+        <input type="email" id="registerEmail" placeholder="имя@университет.ру" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="registerCourse">Курс</label>
+          <select id="registerCourse">
+            <option>1 курс</option>
+            <option>2 курс</option>
+            <option>3 курс</option>
+            <option>4 курс</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="registerSpecialty">Специальность</label>
+          <select id="registerSpecialty">
+            <option>Информатика</option>
+            <option>Инженерия</option>
+            <option>Экономика</option>
+            <option>Дизайн</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="registerPassword">Пароль</label>
+        <input type="password" id="registerPassword" placeholder="Придумайте пароль" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Создать аккаунт</button>
+      <div class="auth-footer">Уже есть аккаунт? <button type="button" data-switch-tab="login">Войти</button></div>
+    </form>
+
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>

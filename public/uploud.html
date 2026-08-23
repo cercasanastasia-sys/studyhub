@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Загрузить работу — StudyHub</title>
+<meta name="description" content="Загрузите лабораторную, проект или конспект и поделитесь ими с другими студентами на StudyHub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <a class="logo" href="index.html" aria-label="StudyHub — на главную">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <path d="M3 8L12 4L21 8L12 12L3 8Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M7 10.5V16C7 16 9 18 12 18C15 18 17 16 17 16V10.5" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 8V14" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>StudyHub</span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Лента</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+  </div>
+  <div class="header-right">
+    <a class="avatar avatar-link" href="profile.html" aria-label="Мой профиль">А</a>
+    <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="page container" style="max-width:840px;">
+
+  <div class="page-head">
+    <div>
+      <h1>Загрузить работу</h1>
+      <p class="page-subtitle">Поделитесь своей лабораторной, проектом или конспектом с другими студентами</p>
+    </div>
+  </div>
+
+  <form class="form-card" id="uploadForm" novalidate>
+
+    <div class="field">
+      <label for="workTitle">Название работы</label>
+      <input type="text" id="workTitle" name="title" placeholder="Например: Лабораторная работа №4 — Анализ алгоритмов сортировки" required>
+    </div>
+
+    <div class="field">
+      <label for="workDescription">Описание</label>
+      <textarea id="workDescription" name="description" placeholder="Кратко опишите, что в работе — тема, метод, ключевые выводы…"></textarea>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="workCourse">Курс</label>
+        <select id="workCourse" name="course">
+          <option>1 курс</option>
+          <option selected>2 курс</option>
+          <option>3 курс</option>
+          <option>4 курс</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="workSpecialty">Специальность</label>
+        <select id="workSpecialty" name="specialty">
+          <option selected>Информатика</option>
+          <option>Инженерия</option>
+          <option>Экономика</option>
+          <option>Дизайн</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="workSubject">Предмет</label>
+      <select id="workSubject" name="subject">
+        <option value="">Выберите предмет</option>
+        <option>Алгоритмы</option>
+        <option>Разработка ПО</option>
+        <option>Базы данных</option>
+        <option>Машинное обучение</option>
+        <option>Электротехника</option>
+        <option>Экономика предприятия</option>
+        <option>UX/UI дизайн</option>
+        <option>Материаловедение</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label id="dropzoneLabel">Файл</label>
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-labelledby="dropzoneLabel">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 16V4M12 4L7 9M12 4L17 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16V18C4 19.1 4.9 20 6 20H18C19.1 20 20 19.1 20 18V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <div class="dropzone__title">Перетащите файл сюда или нажмите, чтобы выбрать</div>
+        <div class="dropzone__hint">PDF, DOCX, ZIP, PNG — до 50 МБ</div>
+        <input type="file" id="fileInput" name="file" accept=".pdf,.doc,.docx,.zip,.png,.jpg,.jpeg">
+      </div>
+      <div class="file-selected" id="fileSelected">
+        <span class="file-selected__name" id="fileSelectedName"></span>
+        <button type="button" class="file-selected__remove" id="fileSelectedRemove" aria-label="Убрать файл">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a class="btn btn-ghost" href="index.html">Отмена</a>
+      <button type="submit" class="btn btn-primary">Опубликовать</button>
+    </div>
+
+  </form>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анализ алгоритмов сортировки — StudyHub</title>
+<meta name="description" content="Лабораторная работа №4: Анализ алгоритмов сортировки — файл, описание и обсуждение на StudyHub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <a class="logo" href="index.html" aria-label="StudyHub — на главную">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <path d="M3 8L12 4L21 8L12 12L3 8Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M7 10.5V16C7 16 9 18 12 18C15 18 17 16 17 16V10.5" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 8V14" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>StudyHub</span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Лента</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+  </div>
+  <div class="header-right">
+    <a class="btn btn-primary" href="upload.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Загрузить работу</span>
+    </a>
+    <a class="avatar avatar-link" href="profile.html" aria-label="Мой профиль">А</a>
+    <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="page container">
+
+  <a class="back-link" href="index.html">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Назад к ленте
+  </a>
+
+  <div class="work-layout">
+
+    <div class="work-main">
+
+      <div class="preview-toolbar">
+        <span class="mono">Страница 1 из 6</span>
+        <div class="btn-group">
+          <button class="btn btn-ghost btn-icon" aria-label="Приблизить">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button class="btn btn-ghost btn-icon" aria-label="Отдалить">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-panel">
+        <div class="preview-page">
+          <div class="skel" style="width:60%; height:14px;"></div>
+          <div style="height:10px;"></div>
+          <div class="skel" style="width:95%;"></div>
+          <div class="skel" style="width:88%;"></div>
+          <div class="skel" style="width:92%;"></div>
+          <div class="skel" style="width:40%;"></div>
+          <div style="height:10px;"></div>
+          <div class="skel" style="width:90%;"></div>
+          <div class="skel" style="width:75%;"></div>
+          <div class="skel" style="width:96%;"></div>
+          <div class="skel" style="width:60%;"></div>
+          <div style="height:10px;"></div>
+          <div class="skel" style="width:85%;"></div>
+          <div class="skel" style="width:70%;"></div>
+        </div>
+      </div>
+
+      <div class="work-section">
+        <h2>Описание</h2>
+        <p>Разбор трёх алгоритмов сортировки (пузырьком, слиянием, быстрая) с замерами времени выполнения на тестовых массивах разного размера. В работе приведены графики сложности, исходный код на Python и выводы по применимости каждого алгоритма в зависимости от объёма данных.</p>
+      </div>
+
+      <div class="comments">
+        <h2>Обсуждение (<span id="discussionCount">4</span>)</h2>
+
+        <div class="comment-list" id="commentList">
+          <div class="comment">
+            <span class="avatar" style="background:oklch(70% 0.15 200)">М</span>
+            <div>
+              <div class="comment__head">
+                <span class="comment__author">Мария Осипова</span>
+                <span class="comment__time mono">2 дня назад</span>
+              </div>
+              <div class="comment__text">Очень наглядно оформлены графики сравнения — помогло разобраться перед своей лабораторной.</div>
+            </div>
+          </div>
+          <div class="comment">
+            <span class="avatar" style="background:oklch(70% 0.15 60)">А</span>
+            <div>
+              <div class="comment__head">
+                <span class="comment__author">Артём Быков</span>
+                <span class="comment__time mono">3 дня назад</span>
+              </div>
+              <div class="comment__text">А замеры делались на одном железе для всех трёх алгоритмов? Хочу повторить эксперимент.</div>
+            </div>
+          </div>
+          <div class="comment">
+            <span class="avatar" style="background:oklch(70% 0.15 340)">Д</span>
+            <div>
+              <div class="comment__head">
+                <span class="comment__author">Дарья Лунёва</span>
+                <span class="comment__time mono">5 дней назад</span>
+              </div>
+              <div class="comment__text">Спасибо за код на Python, разобрался с быстрой сортировкой наконец-то.</div>
+            </div>
+          </div>
+          <div class="comment">
+            <span class="avatar" style="background:oklch(70% 0.15 150)">Н</span>
+            <div>
+              <div class="comment__head">
+                <span class="comment__author">Никита Орлов</span>
+                <span class="comment__time mono">неделю назад</span>
+              </div>
+              <div class="comment__text">Отличная работа, преподаватель тоже похвалил такую структуру отчёта.</div>
+            </div>
+          </div>
+        </div>
+
+        <form class="comment-form" id="commentForm">
+          <span class="avatar" style="background:var(--accent)">А</span>
+          <div class="comment-form__body">
+            <label class="visually-hidden" for="commentText">Комментарий</label>
+            <textarea id="commentText" placeholder="Написать комментарий…" required></textarea>
+            <button type="submit" class="btn btn-primary btn-sm">Отправить</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+    <aside class="work-side">
+      <div>
+        <h1 style="font-size:22px; line-height:1.35; margin-bottom:14px;">Лабораторная работа №4: Анализ алгоритмов сортировки</h1>
+        <div class="badge-row">
+          <span class="badge">2 курс</span>
+          <span class="badge">Информатика</span>
+          <span class="badge">Алгоритмы</span>
+        </div>
+      </div>
+
+      <a class="author-card" href="profile.html" style="color:inherit;">
+        <span class="avatar" style="background:oklch(72% 0.19 296)">И</span>
+        <div>
+          <div class="author-card__name">Илья Ковалёв</div>
+          <div class="author-card__meta">2 курс, Информатика</div>
+        </div>
+      </a>
+
+      <div class="info-list">
+        <div><span>Загружено</span><span class="mono">14 авг 2026</span></div>
+        <div><span>Формат</span><span class="mono">PDF</span></div>
+        <div><span>Размер</span><span class="mono">2.4 МБ</span></div>
+      </div>
+
+      <div class="side-actions">
+        <button class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 4V16M12 16L7 11M12 16L17 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Скачать
+        </button>
+        <button class="btn btn-ghost">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 3H18V21L12 17L6 21V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Сохранить
+        </button>
+      </div>
+    </aside>
+
+  </div>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>

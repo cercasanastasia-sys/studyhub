@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мой профиль — StudyHub</title>
+<meta name="description" content="Личный кабинет StudyHub: профиль, статистика и загруженные работы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <a class="logo" href="index.html" aria-label="StudyHub — на главную">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <path d="M3 8L12 4L21 8L12 12L3 8Z" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M7 10.5V16C7 16 9 18 12 18C15 18 17 16 17 16V10.5" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 8V14" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>StudyHub</span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Лента</a>
+      <a href="profile.html" class="active">Профиль</a>
+    </nav>
+  </div>
+  <div class="header-right">
+    <a class="btn btn-primary" href="upload.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Загрузить работу</span>
+    </a>
+    <a class="avatar avatar-link" href="profile.html" aria-label="Мой профиль">А</a>
+    <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="page container">
+
+  <div class="profile-head">
+    <div class="profile-identity">
+      <span class="avatar" style="width:76px; height:76px; font-size:26px;">А</span>
+      <div>
+        <h1>Анна Северина</h1>
+        <div class="profile-meta">2 курс · Информатика</div>
+        <div class="profile-since mono">на платформе с сентября 2024</div>
+      </div>
+    </div>
+    <button class="btn btn-ghost">Редактировать профиль</button>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-card__value" id="statWorksCount">—</div>
+      <div class="stat-card__label">Загруженных работ</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card__value">58</div>
+      <div class="stat-card__label">Комментариев оставлено</div>
+    </div>
+  </div>
+
+  <div>
+    <h2 class="section-title">Мои работы</h2>
+    <div class="works-grid" id="myWorksGrid">
+      <!-- карточки работ рендерятся в js/script.js -->
+    </div>
+  </div>
+  
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>
