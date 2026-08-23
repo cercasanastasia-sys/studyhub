@@ -11,8 +11,8 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { DATA_DIR } = require('./paths');
 
-const DATA_DIR = path.join(__dirname, 'data');
 const SECRET_FILE = path.join(DATA_DIR, 'secret.txt');
 
 function loadOrCreateSecret() {

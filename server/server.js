@@ -8,10 +8,10 @@ const worksRoutes = require('./routes/works');
 const commentsRoutes = require('./routes/comments');
 const meRoutes = require('./routes/me');
 const metaRoutes = require('./routes/meta');
+const { UPLOAD_DIR } = require('./paths');
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
-const UPLOAD_DIR = path.join(__dirname, 'uploads');
 
 if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 

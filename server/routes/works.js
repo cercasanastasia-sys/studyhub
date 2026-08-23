@@ -6,10 +6,10 @@ const multer = require('multer');
 const { data, save } = require('../db');
 const { workSummary, workDetail, isNonEmptyString } = require('../helpers');
 const { requireAuth } = require('../middleware/auth');
+const { UPLOAD_DIR } = require('../paths');
 
 const router = express.Router();
 
-const UPLOAD_DIR = path.join(__dirname, '..', 'uploads');
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 МБ — как заявлено в форме загрузки
 const ALLOWED_EXTENSIONS = new Set([
   '.pdf', '.doc', '.docx', '.ppt', '.pptx', '.xls', '.xlsx',
