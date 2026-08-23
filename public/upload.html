@@ -28,7 +28,9 @@
     </nav>
   </div>
   <div class="header-right">
-    <a class="avatar avatar-link" href="profile.html" aria-label="Мой профиль">А</a>
+    <a class="avatar avatar-link" href="profile.html" id="avatarLink" aria-label="Мой профиль" style="display:none;">?</a>
+    <a class="btn btn-ghost btn-sm" href="login.html" id="loginBtn">Войти</a>
+    <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button" style="display:none;">Выйти</button>
     <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
@@ -79,17 +81,8 @@
 
     <div class="field">
       <label for="workSubject">Предмет</label>
-      <select id="workSubject" name="subject">
-        <option value="">Выберите предмет</option>
-        <option>Алгоритмы</option>
-        <option>Разработка ПО</option>
-        <option>Базы данных</option>
-        <option>Машинное обучение</option>
-        <option>Электротехника</option>
-        <option>Экономика предприятия</option>
-        <option>UX/UI дизайн</option>
-        <option>Материаловедение</option>
-      </select>
+      <input type="text" id="workSubject" name="subject" list="subjectList" placeholder="Например: Алгоритмы" required>
+      <datalist id="subjectList"></datalist>
     </div>
 
     <div class="field">
@@ -98,7 +91,7 @@
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 16V4M12 4L7 9M12 4L17 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16V18C4 19.1 4.9 20 6 20H18C19.1 20 20 19.1 20 18V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <div class="dropzone__title">Перетащите файл сюда или нажмите, чтобы выбрать</div>
         <div class="dropzone__hint">PDF, DOCX, ZIP, PNG — до 50 МБ</div>
-        <input type="file" id="fileInput" name="file" accept=".pdf,.doc,.docx,.zip,.png,.jpg,.jpeg">
+        <input type="file" id="fileInput" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.7z,.txt,.odt,.png,.jpg,.jpeg,.gif">
       </div>
       <div class="file-selected" id="fileSelected">
         <span class="file-selected__name" id="fileSelectedName"></span>

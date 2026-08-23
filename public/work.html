@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Анализ алгоритмов сортировки — StudyHub</title>
-<meta name="description" content="Лабораторная работа №4: Анализ алгоритмов сортировки — файл, описание и обсуждение на StudyHub.">
+<title>Работа — StudyHub</title>
+<meta name="description" content="Просмотр работы, файл и обсуждение на StudyHub.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -28,11 +28,13 @@
     </nav>
   </div>
   <div class="header-right">
-    <a class="btn btn-primary" href="upload.html">
+    <a class="btn btn-primary" href="upload.html" id="uploadBtn" style="display:none;">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Загрузить работу</span>
     </a>
-    <a class="avatar avatar-link" href="profile.html" aria-label="Мой профиль">А</a>
+    <a class="avatar avatar-link" href="profile.html" id="avatarLink" aria-label="Мой профиль" style="display:none;">?</a>
+    <a class="btn btn-ghost btn-sm" href="login.html" id="loginBtn">Войти</a>
+    <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button" style="display:none;">Выйти</button>
     <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
@@ -46,24 +48,12 @@
     Назад к ленте
   </a>
 
-  <div class="work-layout">
+  <div class="work-layout" id="workRoot">
 
     <div class="work-main">
 
-      <div class="preview-toolbar">
-        <span class="mono">Страница 1 из 6</span>
-        <div class="btn-group">
-          <button class="btn btn-ghost btn-icon" aria-label="Приблизить">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-          <button class="btn btn-ghost btn-icon" aria-label="Отдалить">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-      </div>
-
       <div class="preview-panel">
-        <div class="preview-page">
+        <div class="preview-page" id="previewHost">
           <div class="skel" style="width:60%; height:14px;"></div>
           <div style="height:10px;"></div>
           <div class="skel" style="width:95%;"></div>
@@ -80,60 +70,22 @@
           <div class="skel" style="width:70%;"></div>
         </div>
       </div>
+      <p style="margin:8px 0 0; font-size:12px; color:var(--text-faint);">Инлайн-предпросмотр доступен для изображений — для остальных форматов скачайте файл.</p>
 
       <div class="work-section">
         <h2>Описание</h2>
-        <p>Разбор трёх алгоритмов сортировки (пузырьком, слиянием, быстрая) с замерами времени выполнения на тестовых массивах разного размера. В работе приведены графики сложности, исходный код на Python и выводы по применимости каждого алгоритма в зависимости от объёма данных.</p>
+        <p id="workDescription">Загрузка…</p>
       </div>
 
       <div class="comments">
-        <h2>Обсуждение (<span id="discussionCount">4</span>)</h2>
+        <h2>Обсуждение (<span id="discussionCount">…</span>)</h2>
 
         <div class="comment-list" id="commentList">
-          <div class="comment">
-            <span class="avatar" style="background:oklch(70% 0.15 200)">М</span>
-            <div>
-              <div class="comment__head">
-                <span class="comment__author">Мария Осипова</span>
-                <span class="comment__time mono">2 дня назад</span>
-              </div>
-              <div class="comment__text">Очень наглядно оформлены графики сравнения — помогло разобраться перед своей лабораторной.</div>
-            </div>
-          </div>
-          <div class="comment">
-            <span class="avatar" style="background:oklch(70% 0.15 60)">А</span>
-            <div>
-              <div class="comment__head">
-                <span class="comment__author">Артём Быков</span>
-                <span class="comment__time mono">3 дня назад</span>
-              </div>
-              <div class="comment__text">А замеры делались на одном железе для всех трёх алгоритмов? Хочу повторить эксперимент.</div>
-            </div>
-          </div>
-          <div class="comment">
-            <span class="avatar" style="background:oklch(70% 0.15 340)">Д</span>
-            <div>
-              <div class="comment__head">
-                <span class="comment__author">Дарья Лунёва</span>
-                <span class="comment__time mono">5 дней назад</span>
-              </div>
-              <div class="comment__text">Спасибо за код на Python, разобрался с быстрой сортировкой наконец-то.</div>
-            </div>
-          </div>
-          <div class="comment">
-            <span class="avatar" style="background:oklch(70% 0.15 150)">Н</span>
-            <div>
-              <div class="comment__head">
-                <span class="comment__author">Никита Орлов</span>
-                <span class="comment__time mono">неделю назад</span>
-              </div>
-              <div class="comment__text">Отличная работа, преподаватель тоже похвалил такую структуру отчёта.</div>
-            </div>
-          </div>
+          <div class="empty-state">Загрузка комментариев…</div>
         </div>
 
         <form class="comment-form" id="commentForm">
-          <span class="avatar" style="background:var(--accent)">А</span>
+          <span class="avatar" style="background:var(--accent)">?</span>
           <div class="comment-form__body">
             <label class="visually-hidden" for="commentText">Комментарий</label>
             <textarea id="commentText" placeholder="Написать комментарий…" required></textarea>
@@ -146,37 +98,33 @@
 
     <aside class="work-side">
       <div>
-        <h1 style="font-size:22px; line-height:1.35; margin-bottom:14px;">Лабораторная работа №4: Анализ алгоритмов сортировки</h1>
+        <h1 id="workTitle" style="font-size:22px; line-height:1.35; margin-bottom:14px;">Загрузка…</h1>
         <div class="badge-row">
-          <span class="badge">2 курс</span>
-          <span class="badge">Информатика</span>
-          <span class="badge">Алгоритмы</span>
+          <span class="badge" id="workBadgeCourse">—</span>
+          <span class="badge" id="workBadgeSpecialty">—</span>
+          <span class="badge" id="workBadgeSubject">—</span>
         </div>
       </div>
 
-      <a class="author-card" href="profile.html" style="color:inherit;">
-        <span class="avatar" style="background:oklch(72% 0.19 296)">И</span>
+      <div class="author-card">
+        <span class="avatar" id="workAuthorInitial">?</span>
         <div>
-          <div class="author-card__name">Илья Ковалёв</div>
-          <div class="author-card__meta">2 курс, Информатика</div>
+          <div class="author-card__name" id="workAuthorName">—</div>
+          <div class="author-card__meta" id="workAuthorMeta">—</div>
         </div>
-      </a>
+      </div>
 
       <div class="info-list">
-        <div><span>Загружено</span><span class="mono">14 авг 2026</span></div>
-        <div><span>Формат</span><span class="mono">PDF</span></div>
-        <div><span>Размер</span><span class="mono">2.4 МБ</span></div>
+        <div><span>Загружено</span><span class="mono" id="workDate">—</span></div>
+        <div><span>Формат</span><span class="mono" id="workFormat">—</span></div>
+        <div><span>Размер</span><span class="mono" id="workSize">—</span></div>
       </div>
 
       <div class="side-actions">
-        <button class="btn btn-primary">
+        <a class="btn btn-primary" id="downloadLink" href="#">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 4V16M12 16L7 11M12 16L17 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           Скачать
-        </button>
-        <button class="btn btn-ghost">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 3H18V21L12 17L6 21V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          Сохранить
-        </button>
+        </a>
       </div>
     </aside>
 
